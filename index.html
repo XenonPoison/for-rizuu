@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Rizu 🌸</title>
+  <meta name="description" content="A letter, written with love." />
+
+  <!-- ======================================================
+       FONTS — swap these to change the typographic feel
+       Display: Playfair Display (elegant, editorial)
+       Body: Lato (warm, readable)
+  ======================================================= -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=Lato:wght@300;400;700&family=Dancing+Script:wght@500;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================================================
+       CSS CUSTOM PROPERTIES — edit these to theme the page
+    ===================================================== */
+    :root {
+      /* ── COLORS ── */
+      --pink-light:   #fff0f3;
+      --pink-mid:     #ffd6df;
+      --pink-vivid:   #f4a0b5;
+      --pink-deep:    #d4627e;
+
+      --yellow-light: #fffde7;
+      --yellow-mid:   #fff3b0;
+      --yellow-vivid: #ffe066;
+      --yellow-accent:#f5c842;
+
+      --cream:        #fffaf5;
+      --ink:          #3a2430;
+      --ink-soft:     #7a5a66;
+      --white:        #ffffff;
+
+      /* ── TYPOGRAPHY ── */
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-hand:    'Dancing Script', cursive;
+      --font-body:    'Lato', sans-serif;
+
+      /* ── MOTION ── */
+      --ease-gentle: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    /* =====================================================
+       RESET & BASE
+    ===================================================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--cream);
+      color: var(--ink);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* =====================================================
+       BACKGROUND — layered soft petal shapes
+    ===================================================== */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 10% 20%, #ffd6df55 0%, transparent 60%),
+        radial-gradient(ellipse 60% 80% at 90% 80%, #fff3b088 0%, transparent 55%),
+        radial-gradient(ellipse 50% 40% at 50% 50%, #fff0f3 0%, var(--cream) 100%);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* Floating decorative circles */
+    .bg-orb {
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: -1;
+      animation: drift 18s ease-in-out infinite;
+    }
+    .bg-orb:nth-child(1) { width: 320px; height: 320px; background: radial-gradient(circle, #ffd6df60, transparent 70%); top: -80px; left: -80px; animation-delay: 0s; }
+    .bg-orb:nth-child(2) { width: 240px; height: 240px; background: radial-gradient(circle, #fff3b060, transparent 70%); bottom: 10%; right: -60px; animation-delay: -6s; }
+    .bg-orb:nth-child(3) { width: 180px; height: 180px; background: radial-gradient(circle, #f4a0b540, transparent 70%); top: 40%; left: 5%; animation-delay: -12s; }
+
+    @keyframes drift {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33%       { transform: translate(20px, -15px) scale(1.05); }
+      66%       { transform: translate(-10px, 10px) scale(0.98); }
+    }
+
+    /* =====================================================
+       LAYOUT WRAPPER
+    ===================================================== */
+    .letter-wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 6rem;
+    }
+
+    /* =====================================================
+       HERO / OPENING — typewriter section
+    ===================================================== */
+    .hero {
+      text-align: center;
+      padding: 4rem 1rem 3rem;
+      opacity: 0;
+      animation: fadeUp 1.2s var(--ease-gentle) 0.3s forwards;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-family: var(--font-hand);
+      font-size: 1.1rem;
+      color: var(--pink-deep);
+      background: var(--pink-mid);
+      border-radius: 999px;
+      padding: 0.3rem 1.2rem;
+      margin-bottom: 1.4rem;
+      letter-spacing: 0.02em;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.6rem, 8vw, 4.2rem);
+      font-weight: 600;
+      font-style: italic;
+      color: var(--ink);
+      line-height: 1.15;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-title span {
+      color: var(--pink-deep);
+    }
+
+    /* typewriter cursor */
+    .cursor {
+      display: inline-block;
+      width: 3px;
+      height: 1em;
+      background: var(--pink-deep);
+      vertical-align: middle;
+      margin-left: 2px;
+      animation: blink 0.9s step-end infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0; }
+    }
+
+    .hero-sub {
+      font-family: var(--font-hand);
+      font-size: 1.3rem;
+      color: var(--ink-soft);
+      opacity: 0;
+      animation: fadeUp 1s var(--ease-gentle) 1.8s forwards;
+    }
+
+    /* petal divider */
+    .petal-divider {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      justify-content: center;
+      margin: 2.5rem 0;
+      opacity: 0;
+      animation: fadeUp 0.8s var(--ease-gentle) 2.2s forwards;
+    }
+    .petal-divider::before,
+    .petal-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--pink-vivid), transparent);
+      max-width: 160px;
+    }
+    .petal-divider-icon { font-size: 1.4rem; }
+
+    /* =====================================================
+       PAPER CARD — reusable card style
+    ===================================================== */
+    .card {
+      background: var(--white);
+      border-radius: 18px;
+      padding: 2.2rem 2.4rem;
+      box-shadow:
+        0 2px 8px rgba(212, 98, 126, 0.08),
+        0 12px 40px rgba(212, 98, 126, 0.06),
+        inset 0 1px 0 rgba(255,255,255,0.9);
+      border: 1px solid rgba(244, 160, 181, 0.2);
+      margin-bottom: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 4px;
+      background: linear-gradient(90deg, var(--pink-vivid), var(--yellow-vivid), var(--pink-vivid));
+    }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--pink-deep);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .card p {
+      font-size: 1rem;
+      line-height: 1.85;
+      color: var(--ink-soft);
+      margin-bottom: 0.9rem;
+    }
+    .card p:last-child { margin-bottom: 0; }
+
+    /* scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s var(--ease-gentle), transform 0.7s var(--ease-gentle);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =====================================================
+       OPENING LETTER BODY
+    ===================================================== */
+    .letter-salutation {
+      font-family: var(--font-hand);
+      font-size: 2rem;
+      color: var(--pink-deep);
+      margin-bottom: 1.2rem;
+      display: block;
+    }
+
+    /* =====================================================
+       HEARTS SECTION — click to spawn hearts
+    ===================================================== */
+    .hearts-section {
+      text-align: center;
+      padding: 1.5rem 0;
+      position: relative;
+    }
+
+    .hearts-label {
+      font-family: var(--font-hand);
+      font-size: 1.1rem;
+      color: var(--ink-soft);
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .heart-btn {
+      font-size: 2.8rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.18s var(--ease-gentle);
+      filter: drop-shadow(0 2px 6px rgba(212,98,126,0.3));
+      display: inline-block;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .heart-btn:hover { transform: scale(1.25); }
+    .heart-btn:active { transform: scale(0.95); }
+    .heart-btn:focus-visible {
+      outline: 3px solid var(--pink-vivid);
+      outline-offset: 4px;
+      border-radius: 50%;
+    }
+
+    .heart-counter {
+      font-family: var(--font-hand);
+      font-size: 1rem;
+      color: var(--pink-deep);
+      margin-top: 0.6rem;
+    }
+
+    /* spawned floating hearts */
+    .floating-heart {
+      position: fixed;
+      font-size: 1.4rem;
+      pointer-events: none;
+      animation: floatUp 2s ease-out forwards;
+      z-index: 999;
+    }
+
+    @keyframes floatUp {
+      0%   { transform: translateY(0) scale(1) rotate(0deg); opacity: 1; }
+      60%  { opacity: 1; }
+      100% { transform: translateY(-220px) scale(0.4) rotate(20deg); opacity: 0; }
+    }
+
+    /* =====================================================
+       REASONS CAROUSEL
+    ===================================================== */
+    .carousel-wrap {
+      position: relative;
+      overflow: hidden;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--pink-light), var(--yellow-light));
+      border: 1px solid rgba(244, 160, 181, 0.25);
+      min-height: 140px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .carousel-slide {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      text-align: center;
+      opacity: 0;
+      transform: translateX(40px);
+      transition: opacity 0.5s var(--ease-gentle), transform 0.5s var(--ease-gentle);
+      pointer-events: none;
+    }
+    .carousel-slide.active {
+      opacity: 1;
+      transform: translateX(0);
+      pointer-events: auto;
+    }
+    .carousel-slide.exit {
+      opacity: 0;
+      transform: translateX(-40px);
+    }
+
+    .slide-num {
+      font-family: var(--font-hand);
+      font-size: 0.9rem;
+      color: var(--pink-vivid);
+      margin-bottom: 0.5rem;
+    }
+
+    .slide-text {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.2rem;
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    .carousel-nav {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 1.4rem;
+      justify-content: center;
+    }
+
+    .c-btn {
+      background: var(--white);
+      border: 1.5px solid var(--pink-mid);
+      color: var(--pink-deep);
+      border-radius: 999px;
+      padding: 0.45rem 1.3rem;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .c-btn:hover { background: var(--pink-mid); transform: scale(1.04); }
+    .c-btn:focus-visible { outline: 3px solid var(--pink-vivid); outline-offset: 3px; }
+
+    .c-dots { display: flex; gap: 6px; }
+    .c-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--pink-mid);
+      transition: background 0.25s, transform 0.25s;
+      cursor: pointer;
+    }
+    .c-dot.active { background: var(--pink-deep); transform: scale(1.3); }
+
+    /* =====================================================
+       MEMORY TIMELINE
+    ===================================================== */
+    .timeline {
+      position: relative;
+      padding-left: 2.2rem;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 10px; top: 8px; bottom: 8px;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--pink-vivid), var(--yellow-vivid));
+      border-radius: 2px;
+    }
+
+    .t-item {
+      position: relative;
+      margin-bottom: 2rem;
+      cursor: default;
+    }
+    .t-item:last-child { margin-bottom: 0; }
+
+    .t-dot {
+      position: absolute;
+      left: -2.2rem;
+      top: 4px;
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      background: var(--pink-vivid);
+      border: 3px solid var(--white);
+      box-shadow: 0 0 0 2px var(--pink-vivid);
+      transition: transform 0.25s, background 0.25s;
+    }
+
+    .t-item:hover .t-dot {
+      transform: scale(1.3);
+      background: var(--pink-deep);
+    }
+
+    .t-date {
+      font-family: var(--font-hand);
+      font-size: 0.9rem;
+      color: var(--pink-vivid);
+      margin-bottom: 0.2rem;
+    }
+    .t-title {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--ink);
+      margin-bottom: 0.3rem;
+    }
+    .t-desc {
+      font-size: 0.92rem;
+      color: var(--ink-soft);
+      line-height: 1.7;
+    }
+
+    /* hidden memory that expands on click */
+    .t-more {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s var(--ease-gentle);
+    }
+    .t-item.open .t-more { max-height: 200px; }
+
+    .t-more-inner {
+      margin-top: 0.5rem;
+      padding: 0.8rem 1rem;
+      background: var(--pink-light);
+      border-radius: 10px;
+      font-size: 0.9rem;
+      color: var(--pink-deep);
+      font-style: italic;
+      line-height: 1.6;
+    }
+
+    .t-toggle {
+      display: inline-block;
+      margin-top: 0.4rem;
+      font-size: 0.82rem;
+      color: var(--pink-vivid);
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      background: none;
+      border: none;
+      font-family: var(--font-body);
+      padding: 0;
+    }
+    .t-toggle:focus-visible { outline: 2px solid var(--pink-vivid); outline-offset: 2px; border-radius: 3px; }
+
+    /* =====================================================
+       APOLOGY / PROMISE SECTION — sealed reveal
+    ===================================================== */
+    .sealed-wrap {
+      text-align: center;
+    }
+
+    .seal-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      background: linear-gradient(135deg, var(--pink-deep), #c44d6e);
+      color: var(--white);
+      border: none;
+      border-radius: 999px;
+      padding: 0.85rem 2rem;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 18px rgba(212, 98, 126, 0.35);
+      transition: transform 0.2s, box-shadow 0.2s;
+      letter-spacing: 0.02em;
+    }
+    .seal-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(212,98,126,0.4); }
+    .seal-btn:active { transform: translateY(0); }
+    .seal-btn:focus-visible { outline: 3px solid var(--pink-vivid); outline-offset: 4px; }
+
+    .apology-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 1s var(--ease-gentle), opacity 0.6s;
+      opacity: 0;
+    }
+    .apology-content.open {
+      max-height: 1200px;
+      opacity: 1;
+    }
+
+    .apology-inner {
+      margin-top: 1.6rem;
+      text-align: left;
+    }
+
+    .promise-list {
+      list-style: none;
+      margin-top: 0.8rem;
+    }
+    .promise-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid var(--pink-mid);
+      font-size: 0.97rem;
+      color: var(--ink-soft);
+      line-height: 1.6;
+    }
+    .promise-list li:last-child { border-bottom: none; }
+    .promise-list .pi {
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* =====================================================
+       CLOSING / SIGNATURE
+    ===================================================== */
+    .closing {
+      text-align: center;
+      padding: 2rem 1rem 1rem;
+    }
+    .closing-line {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.3rem;
+      color: var(--ink-soft);
+      margin-bottom: 1rem;
+    }
+    .signature {
+      font-family: var(--font-hand);
+      font-size: 2.2rem;
+      color: var(--pink-deep);
+      line-height: 1.2;
+    }
+    .signature-note {
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+      opacity: 0.6;
+      margin-top: 0.3rem;
+    }
+
+    /* =====================================================
+       HOVER MESSAGE EASTER EGG
+    ===================================================== */
+    .easter-egg {
+      display: inline-block;
+      position: relative;
+      cursor: help;
+      border-bottom: 2px dotted var(--pink-vivid);
+      color: var(--pink-deep);
+    }
+    .easter-egg .egg-tip {
+      position: absolute;
+      bottom: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%) scale(0.85);
+      background: var(--ink);
+      color: var(--white);
+      font-family: var(--font-hand);
+      font-size: 0.95rem;
+      white-space: nowrap;
+      padding: 0.5rem 1rem;
+      border-radius: 10px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s, transform 0.25s;
+      z-index: 10;
+    }
+    .easter-egg .egg-tip::after {
+      content: '';
+      position: absolute;
+      top: 100%; left: 50%;
+      transform: translateX(-50%);
+      border: 6px solid transparent;
+      border-top-color: var(--ink);
+    }
+    .easter-egg:hover .egg-tip,
+    .easter-egg:focus .egg-tip {
+      opacity: 1;
+      transform: translateX(-50%) scale(1);
+    }
+    .easter-egg:focus { outline: 2px solid var(--pink-vivid); border-radius: 3px; }
+
+    /* =====================================================
+       ANIMATIONS (global)
+    ===================================================== */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =====================================================
+       SECTION LABELS
+    ===================================================== */
+    .section-eyebrow {
+      font-family: var(--font-hand);
+      font-size: 0.95rem;
+      color: var(--yellow-accent);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 0.3rem;
+      display: block;
+    }
+
+    /* =====================================================
+       RESPONSIVE
+    ===================================================== */
+    @media (max-width: 480px) {
+      .letter-wrap { padding: 1.2rem 1rem 5rem; }
+      .card { padding: 1.5rem 1.4rem; }
+      .hero { padding: 3rem 0.5rem 2rem; }
+      .carousel-slide { padding: 1.4rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Background orbs (decorative) -->
+  <div class="bg-orb" aria-hidden="true"></div>
+  <div class="bg-orb" aria-hidden="true"></div>
+  <div class="bg-orb" aria-hidden="true"></div>
+
+  <main class="letter-wrap" role="main">
+
+    <!-- ============================================================
+         HERO
+    ============================================================ -->
+    <header class="hero" aria-label="Letter opening">
+      <div class="hero-tag">✉️ &nbsp; A letter, written with love</div>
+      <!-- ✏️ CUSTOMIZE: Change the name below -->
+      <h1 class="hero-title">
+        For <span id="name-display">Rizu</span><span class="cursor" aria-hidden="true"></span>
+      </h1>
+      <p class="hero-sub" id="hero-sub">you are my soul from where it starts and ends who was made from my on rib 🌸</p>
+    </header>
+
+    <!-- Petal divider -->
+    <div class="petal-divider" aria-hidden="true">
+      <span class="petal-divider-icon">🌸</span>
+    </div>
+
+    <!-- ============================================================
+         OPENING LETTER
+    ============================================================ -->
+    <article class="card reveal" aria-label="Opening letter">
+      <span class="letter-salutation">Dear Rizu,</span>
+      <!-- ✏️ CUSTOMIZE: Edit the letter body below -->
+      <p>
+        i have started this letter a dozen times and deleted it just as many 
+        not because i didn't know what to say, but because nothing felt big enough
+        to hold everything i feel for you. So i am going to stop searching for
+        the perfect words and just be honest.
+      </p>
+      <p>
+        you matter to me in a way that quietly rearranged everything, my entire life. 
+        The way you laugh, the way your mind works, the way you say my name none of it 
+        is ordinary to me because i am so used to being unloved thats why i love you so much,
+        because you make the ordinary feel like a miracle. I want you to know that,
+        even when it probably feels ordinary to you. I want you to know that.
+        <span class="easter-egg" tabindex="0" role="tooltip" aria-describedby="egg1-tip">
+          Every day with you counts.
+          <span class="egg-tip" id="egg1-tip" role="tooltip">Yes, even the hard ones 💛</span>
+        </span>
+      </p>
+      <p>
+        i am not writing this because it's easy. i am writing it because you deserve
+        to see, in black and white and every color imaginable, exactly how much 
+        you mean to me and how sorry i am for the moments I didn't show you that.
+      </p>
+    </article>
+
+    <!-- ============================================================
+         HEARTS — click to spawn
+    ============================================================ -->
+    <section class="card reveal hearts-section" aria-label="Send love">
+      <span class="section-eyebrow">just for fun</span>
+      <span class="hearts-label">Tap the heart every time you feel loved 🌸</span>
+      <!-- ✏️ CUSTOMIZE: Change heart emoji or label above -->
+      <button
+        class="heart-btn"
+        id="heart-btn"
+        aria-label="Tap to send a heart"
+        title="Tap me!"
+      >🤍</button>
+      <div class="heart-counter" id="heart-counter" aria-live="polite"></div>
+    </section>
+
+    <!-- ============================================================
+         REASONS CAROUSEL
+    ============================================================ -->
+    <section class="card reveal" aria-label="Reasons I love you">
+      <span class="section-eyebrow">reasons i love you</span>
+      <h2 class="card-title">🌻 Little things that stay with me</h2>
+
+      <div class="carousel-wrap" id="carousel" aria-live="polite" aria-atomic="true">
+        <!-- ✏️ CUSTOMIZE: Add/edit slides in the JS below (reasonsData array) -->
+        <!-- Slides are injected by JavaScript -->
+      </div>
+
+      <nav class="carousel-nav" aria-label="Carousel navigation">
+        <button class="c-btn" id="c-prev" aria-label="Previous reason">← Prev</button>
+        <div class="c-dots" id="c-dots" role="tablist" aria-label="Slide indicators"></div>
+        <button class="c-btn" id="c-next" aria-label="Next reason">Next →</button>
+      </nav>
+    </section>
+
+    <!-- ============================================================
+         MEMORY TIMELINE
+    ============================================================ -->
+    <section class="card reveal" aria-label="Our memories">
+      <span class="section-eyebrow">moments I keep</span>
+      <h2 class="card-title">🕊️ A timeline of us</h2>
+      <p style="margin-bottom:1.4rem; font-size:0.93rem;">
+        Tap any memory to read what I was really thinking.
+      </p>
+
+      <div class="timeline" id="timeline">
+        <!-- ✏️ CUSTOMIZE: Edit timeline items in the JS below (memoriesData array) -->
+      </div>
+    </section>
+
+    <!-- ============================================================
+         APOLOGY — sealed reveal
+    ============================================================ -->
+    <section class="card reveal" aria-label="Apology and promises">
+      <span class="section-eyebrow">the part that matters most</span>
+      <h2 class="card-title">💌 Open when you're ready</h2>
+      <p style="margin-bottom:1.5rem;">
+        I put my apology and my promises in here. Take your time.
+      </p>
+
+      <div class="sealed-wrap">
+        <button class="seal-btn" id="seal-btn" aria-expanded="false" aria-controls="apology-content">
+          🌸 Open the letter
+        </button>
+      </div>
+
+      <div class="apology-content" id="apology-content" role="region" aria-label="Apology">
+        <div class="apology-inner">
+          <!-- ✏️ CUSTOMIZE: Edit apology text and promises below in JS (apologyText / promisesData) -->
+          <p id="apology-text" style="font-family: var(--font-display); font-style: italic; font-size: 1.05rem; line-height: 1.9; color: var(--ink-soft); margin-bottom:1.5rem;"></p>
+
+          <h3 style="font-family:var(--font-display); font-size:1.1rem; color:var(--pink-deep); margin-bottom:0.8rem;">
+            What I promise you, Rizu:
+          </h3>
+          <ul class="promise-list" id="promise-list" aria-label="Promises"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         CLOSING
+    ============================================================ -->
+    <footer class="card reveal closing" aria-label="Closing">
+      <p class="closing-line">
+        "You are not someone I stumbled into.<br/>
+        You are someone I would choose, every time."
+      </p>
+      <div class="petal-divider" aria-hidden="true">
+        <span class="petal-divider-icon">🌷</span>
+      </div>
+      <!-- ✏️ CUSTOMIZE: Change signature name below -->
+      <div class="signature">Always yours 🌸</div>
+      <div class="signature-note">written with shaking hands and a full heart</div>
+    </footer>
+
+  </main>
+
+  <!-- ============================================================
+       JAVASCRIPT
+  ============================================================ -->
+  <script>
+    /* ============================================================
+       ✏️  CUSTOMIZE ALL YOUR CONTENT HERE
+    ============================================================ */
+
+    // ── Name ──────────────────────────────────────────────────────
+    const RECIPIENT_NAME = "Rizu"; // shown in typewriter effect
+
+    // ── Reasons carousel ──────────────────────────────────────────
+    const reasonsData = [
+      "The way you get excited about things you love — it makes the whole world feel more alive.",
+      "How you always notice when something's off, even when I try to hide it.",
+      "Your laugh. I could never get tired of your laugh.",
+      "The way you're curious — you ask questions that make me think differently.",
+      "That you're brave enough to feel things deeply, even when it's hard.",
+      "How you make ordinary moments feel like they're worth remembering.",
+    ];
+
+    // ── Memory timeline ───────────────────────────────────────────
+    // Each item: { date, title, desc, secret }
+    // 'secret' is the hidden message that expands on click
+    const memoriesData = [
+      {
+        date: "The first time",
+        title: "When i realised I was in trouble 🌸",
+        desc: "i said something small i saw on tiktok you seem just like me ",
+        secret: "That was the moment I knew you were different. I just didn't know what to do with that yet."
+      },
+      {
+        date: "A quiet night",
+        title: "The night we just talked for hours til it was 5 am",
+        desc: "we just spoke for hours about things that mattered like our tough childhoods and our dreams and our fears and it was just so easy to be with you.",
+        secret: "i felt completely at ease with you. That's when i first fell for you, i think. i just didn't know it at the time."
+      },
+      {
+        date: "the first time i confessed i love you",
+        title: "the first time",
+        desc: "Even in the middle of conflict and fear in my mind i decided to say it and then tol my mom about it as i promised.",
+        secret: "i was scared that you wont love me back and for the first time in my life i took advice from people which  i dont usually do"
+      },
+      {
+        date: "Every small day",
+        title: "The ordinary ones",
+        desc: "The texts, the calls, the videos, the video calls , the small fights.",
+        secret: "I save some of those in my memory like photographs in my mind. sounds silly, but its true."
+      },
+      {
+        date: "the house warning!",
+        title: "The daddy convo",
+        desc: "you told your dad about us",
+        secret: "i was kinda prepared about it but didnt wanna seem overconfident and yes iffra helped alot, i am thankful to her for that."
+      },
+      {
+        date: "exaam arc",
+        title: "time became scarce",
+        desc: "exams came for me and it became tough i couldnt give u the time you were used to but its life and a test from allah",
+        secret: "i was hurting but didnt show it because u were hrting you too"
+      },
+      {
+        date: "the qatar fright",
+        title: "the war scare",
+        desc: "the war scare in qatar and the lockdown plus i was around my parents alot so it became difficult for me to be as open and talkative as i used to be and we almost fought daily again because of time",
+        secret: "no secret here, just that it was a really tough time for both of us and i wish i could have been better for you during that time."
+      },
+      {
+        date: "the house warning part 2",
+        title: "the daddy convo, again",
+        desc: "i told my dad this time and initially he was okay with it but then my mom told me otherwise",
+        secret: "hes a shitty person for saying those things to you and i wish he could see how amazing you are and how much you care for me. but i understand why he reacted the way he did, given his own fears and prejudices. i just wish he could have been more open-minded."
+      },
+      {
+        date: "now",
+        title: "we are building ourseleves again",
+        desc: "i know the next semester will be tough for both of us but i want you to know that i am committed to working on myself and on us. i want to be the partner you deserve, and i am willing to put in the effort to make that happen.",
+        secret: "i am scared but also hopeful. i know we can get through this if we communicate openly and support each other. i want to be there for you, and i want us to grow stronger together."
+      },
+
+    ];
+
+    // ── Apology text ──────────────────────────────────────────────
+    const apologyText = `
+      i am sorry, meri jaan. Not in the way people say sorry to close a conversation —
+      but in the way that sits with you at 2am and makes you want to do better.
+      i didnt mean to ruin our perfect 3 days but i did it and i dont how to deal with myself
+      for that. i hate myself alot for this i dont know why i ruin things like this.
+
+      i really wanna be the better person you deserve but i dont think 
+      theres anything good enough in this world worthy enough for you.
+      you are literally the best thing thats ever happened to me and i am so grateful for you.
+      i just wish i could be that better, for you. I love you sooo much mera baby
+
+    `;
+
+    // ── Promises ──────────────────────────────────────────────────
+    const promisesData = [
+      { icon: "🌸", text: "To listen , really listen before I respond." },
+      { icon: "💛", text: "To try not to shout at you." },
+      { icon: "🕊️", text: "To choose you in every moment of my life" },
+      { icon: "🌻", text: "To take a stand for you even when its uncomfortable." },
+      { icon: "💌", text: "To never let you wonder where you stand with me." },
+    ];
+
+    /* ============================================================
+       TYPEWRITER EFFECT
+    ============================================================ */
+    (function runTypewriter() {
+      const el = document.getElementById('name-display');
+      const text = RECIPIENT_NAME;
+      el.textContent = '';
+      let i = 0;
+      const delay = 1400; // ms before starting
+      setTimeout(() => {
+        const iv = setInterval(() => {
+          el.textContent += text[i];
+          i++;
+          if (i >= text.length) clearInterval(iv);
+        }, 110);
+      }, delay);
+    })();
+
+    /* ============================================================
+       SCROLL REVEAL
+    ============================================================ */
+    (function initReveal() {
+      const els = document.querySelectorAll('.reveal');
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            e.target.classList.add('visible');
+            io.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      els.forEach(el => io.observe(el));
+    })();
+
+    /* ============================================================
+       HEARTS
+    ============================================================ */
+    (function initHearts() {
+      const btn = document.getElementById('heart-btn');
+      const counter = document.getElementById('heart-counter');
+      let count = 0;
+      const heartEmojis = ['🤍','🩷','💗','💛','🌸','✨','💕'];
+
+      btn.addEventListener('click', (e) => {
+        count++;
+        btn.textContent = count > 0 ? '🩷' : '🤍';
+        counter.textContent = count === 1
+          ? '1 heart sent 🌸'
+          : `${count} hearts sent 🌸`;
+
+        // Spawn floating heart
+        const h = document.createElement('span');
+        h.className = 'floating-heart';
+        h.setAttribute('aria-hidden', 'true');
+        h.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+        const rect = btn.getBoundingClientRect();
+        h.style.left = (rect.left + rect.width / 2 + (Math.random() * 40 - 20)) + 'px';
+        h.style.top  = (rect.top + window.scrollY) + 'px';
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 2100);
+      });
+    })();
+
+    /* ============================================================
+       REASONS CAROUSEL
+    ============================================================ */
+    (function initCarousel() {
+      const wrap = document.getElementById('carousel');
+      const dotsWrap = document.getElementById('c-dots');
+      let current = 0;
+      const total = reasonsData.length;
+
+      // Build slides
+      const slides = reasonsData.map((text, i) => {
+        const div = document.createElement('div');
+        div.className = 'carousel-slide' + (i === 0 ? ' active' : '');
+        div.setAttribute('role', 'tabpanel');
+        div.setAttribute('aria-label', `Reason ${i+1} of ${total}`);
+        div.innerHTML = `
+          <span class="slide-num">${i + 1} of ${total}</span>
+          <p class="slide-text">${text}</p>
+        `;
+        wrap.appendChild(div);
+        return div;
+      });
+
+      // Build dots
+      const dots = reasonsData.map((_, i) => {
+        const d = document.createElement('button');
+        d.className = 'c-dot' + (i === 0 ? ' active' : '');
+        d.setAttribute('role', 'tab');
+        d.setAttribute('aria-label', `Go to reason ${i+1}`);
+        d.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+        d.addEventListener('click', () => goTo(i));
+        dotsWrap.appendChild(d);
+        return d;
+      });
+
+      function goTo(next) {
+        slides[current].classList.remove('active');
+        slides[current].classList.add('exit');
+        dots[current].classList.remove('active');
+        dots[current].setAttribute('aria-selected', 'false');
+        setTimeout(() => slides[current].classList.remove('exit'), 500);
+
+        current = (next + total) % total;
+        slides[current].classList.add('active');
+        dots[current].classList.add('active');
+        dots[current].setAttribute('aria-selected', 'true');
+      }
+
+      document.getElementById('c-prev').addEventListener('click', () => goTo(current - 1));
+      document.getElementById('c-next').addEventListener('click', () => goTo(current + 1));
+
+      // Auto-advance every 5s
+      setInterval(() => goTo(current + 1), 5000);
+    })();
+
+    /* ============================================================
+       MEMORY TIMELINE
+    ============================================================ */
+    (function initTimeline() {
+      const container = document.getElementById('timeline');
+      memoriesData.forEach((m, i) => {
+        const item = document.createElement('div');
+        item.className = 't-item';
+
+        item.innerHTML = `
+          <div class="t-dot" aria-hidden="true"></div>
+          <div class="t-date">${m.date}</div>
+          <div class="t-title">${m.title}</div>
+          <div class="t-desc">${m.desc}</div>
+          <button class="t-toggle" aria-expanded="false" aria-controls="t-more-${i}">
+            ✨ Read what I was really thinking
+          </button>
+          <div class="t-more" id="t-more-${i}">
+            <div class="t-more-inner">${m.secret}</div>
+          </div>
+        `;
+
+        const toggle = item.querySelector('.t-toggle');
+        toggle.addEventListener('click', () => {
+          const isOpen = item.classList.toggle('open');
+          toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+          toggle.textContent = isOpen ? '✨ Close' : '✨ Read what I was really thinking';
+        });
+
+        container.appendChild(item);
+      });
+    })();
+
+    /* ============================================================
+       APOLOGY SEAL
+    ============================================================ */
+    (function initApology() {
+      const btn = document.getElementById('seal-btn');
+      const content = document.getElementById('apology-content');
+      const textEl = document.getElementById('apology-text');
+      const listEl = document.getElementById('promise-list');
+
+      // Populate content
+      textEl.textContent = apologyText.trim().replace(/  +/g, ' ').replace(/\n\s+/g, '\n\n');
+
+      promisesData.forEach(p => {
+        const li = document.createElement('li');
+        li.innerHTML = `<span class="pi" aria-hidden="true">${p.icon}</span><span>${p.text}</span>`;
+        listEl.appendChild(li);
+      });
+
+      btn.addEventListener('click', () => {
+        const isOpen = content.classList.toggle('open');
+        btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        btn.textContent = isOpen ? '🌸 Close' : '🌸 Open the letter';
+        if (isOpen) {
+          setTimeout(() => content.scrollIntoView({ behavior: 'smooth', block: 'start' }), 200);
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>
